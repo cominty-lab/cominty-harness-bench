@@ -1,0 +1,12 @@
+date = "2026-11-23"
+source = "platform.cominty.ai model page"
+
+["GPT-6 Luna (High)"]
+input = 0.10
+output = 0.50
+cached = 0.0223
+
+["GPT-6 Luna (XHigh)"]
+input = 0.10
+output = 0.50
+cached = 0.0223
