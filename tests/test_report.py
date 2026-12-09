@@ -77,6 +77,17 @@ def test_print_compare_tracks_canary_and_agent_id(tmp_path):
     assert "agent_id" in output
 
 
+def test_print_compare_tracks_timeout_and_pricing_file(tmp_path):
+    run_a = _make_run(tmp_path, "run_a", ROWS, {"timeout_s": 900, "pricing_file": "pricing/2026-11.toml"})
+    run_b = _make_run(tmp_path, "run_b", ROWS, {"timeout_s": 300, "pricing_file": "pricing/2026-11-openai-direct.toml"})
+    buf = io.StringIO()
+    console = Console(file=buf, width=120)
+    print_compare(run_a, run_b, console=console)
+    output = buf.getvalue()
+    assert "timeout_s" in output
+    assert "pricing_file" in output
+
+
 def test_print_report_warns_on_bench_error_and_shows_attachment_table(tmp_path):
     rows = ROWS + [
         {"task_id": "t4", "level": 1, "status": "bench_error", "correct": False,

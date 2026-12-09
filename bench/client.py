@@ -242,6 +242,15 @@ async def run_task(client: AsyncCominty, agent_id: str, message: str, *,
                 await asyncio.wait_for(task, drain_timeout_s)
             except Exception:
                 pass  # finally below cancels and drains it either way
+            try:
+                await asyncio.sleep(2)
+                thread = await client.threads.get(run.thread.id)
+                candidate = next((m for m in thread.messages if str(m.id) == str(res.message_id)), None)
+                if candidate is not None:
+                    cost, _ = _extract_cost_and_files(candidate.events)
+                    res.cost = res.cost or cost
+            except Exception:
+                pass  
 
         if res.status == "pending":
             res.reply = await run.text()

@@ -1,0 +1,28 @@
+[project]
+name = "project"
+version = "0.0.0"
+description = "A Managed Deep Agent project."
+requires-python = ">=3.11"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "langchain-openai>=1.8.5",
+    "langgraph-sdk>=0.4.14",
+    "lxml>=6.2.1",
+    "managed-deepagents==0.10.7",
+    "matplotlib>=3.11.2",
+    "numpy>=2.4.6",
+    "opencv-python-headless>=5.1.0.95",
+    "openpyxl>=3.1.5",
+    "pandas>=3.1.2",
+    "pillow>=13.0.0",
+    "pymupdf>=2.2",
+    "pypdf>=7.2.0",
+    "pytesseract>=0.3.13",
+    "python-docx>=1.2.0",
+    "python-pptx>=1.0.2",
+    "scipy>=1.17.1",
+    "tavily-python>=0.8.5",
+]
+
+[tool.mda]
+python-version = "3.14"

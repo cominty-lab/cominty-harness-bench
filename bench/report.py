@@ -161,6 +161,7 @@ def print_compare(run_a: str | Path, run_b: str | Path, console: Console | None 
     tracked_fields = (
         "base_url", "model", "subset", "attempts", "harness_version", "label",
         "agent_id", "canary_input_tokens", "idle_timeout_s", "drain_timeout_s",
+        "timeout_s", "pricing_file",
     )
     diffs = {k: (meta_a.get(k), meta_b.get(k)) for k in tracked_fields if meta_a.get(k) != meta_b.get(k)}
     if diffs:

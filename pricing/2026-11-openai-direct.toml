@@ -1,0 +1,14 @@
+date = "2026-11-12"
+source = "multiple third-party OpenAI pricing trackers, converged on $0.10/$0.50/$0.01"
+
+["GPT-6 Luna (High)"]
+input = 0.10
+output = 0.50
+cached = 0.01
+cache_write = 0.125
+
+["GPT-6 Luna (XHigh)"]
+input = 0.10
+output = 0.50
+cached = 0.01
+cache_write = 0.125

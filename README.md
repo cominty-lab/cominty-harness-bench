@@ -40,6 +40,9 @@ COMINTY_PLAYGROUND_URL=                   # override the recorded playground_url
 COMINTY_MODEL=GPT-6 Luna                  # default model (catalog display name), overridden by --model
 COMINTY_REASONING_EFFORT=high             # default reasoning effort, overridden by --reasoning-effort
 HF_TOKEN=                                 # GAIA is a gated dataset on Hugging Face
+OPENAI_API_KEY_LUNA=                      # needed by the comparisons/ harnesses that hold GPT-6 Luna fixed
+TAVILY_API_KEY=                           # needed by comparisons/managed_deepagent_luna
+ANTHROPIC_API_KEY=                        # needed by comparisons/managed_claude_agent (Managed Agents beta)
 ```
 
 Precedence: command-line option > environment variable > `.env` > built-in default.
@@ -103,6 +106,27 @@ under `events/`, and any files the agent produced under `files/`. Gold answers
 are never written to run outputs, only `correct` / `correct_verified` booleans --
 GAIA's terms forbid resharing the dataset.
 
+## Comparison harnesses (`comparisons/`)
+
+Four more runners, invoked directly as their own module. Three hold **GPT-6 Luna** fixed 
+and vary only the agent framework around it, so they're comparable to each other and to Cominty on equal
+footing; the fourth necessarily runs **Claude Haiku 5.5** instead, since Anthropic's
+Managed Agents product doesn't support third-party models -- compare it against
+a Cominty run pointed at `--model "Claude Haiku 5.5" --agent-name <your agent>`,
+not the default Luna run. Each writes `runs/<prefix>-<timestamp>-<label>/` in the
+same `metadata.json`/`tasks.jsonl` schema as Cominty's own runs, so `inv report`
+/ `inv compare` work on them unmodified. All five share the same core flags:
+`--subset`, `--effort`, `--attempts`, `--concurrency`, `--timeout` (900 by
+default, matching Cominty), `--label`, `--max-cost`, `--resume`.
+
+| Harness | Model | Run command | Needs |
+| --- | --- | --- | --- |
+| `codex_luna` | GPT-6 Luna | `uv run python3 -m comparisons.codex_luna.runner --subset smoke` | `codex` CLI on PATH, `OPENAI_API_KEY_LUNA` |
+| `claude_code_luna` | GPT-6 Luna | `uv run python3 -m comparisons.claude_code_luna.runner --subset smoke` | native `claude` CLI on PATH, `OPENAI_API_KEY_LUNA` (spins up its own local LiteLLM proxy) |
+| `managed_deepagent_luna` | GPT-6 Luna | `uv run --with langgraph-sdk --with python-dotenv python3 -m comparisons.managed_deepagent_luna.runner --subset smoke` | `OPENAI_API_KEY_LUNA`, `TAVILY_API_KEY` (spins up its own local `mda dev` server(s)) |
+| `managed_claude_agent` | Claude Haiku 5.5 | `uv run --with anthropic python3 -m comparisons.managed_claude_agent.runner --subset smoke` | `ANTHROPIC_API_KEY` (hosted product -- no local server) |
+
+
 ## Repository layout
 
 ```
@@ -119,6 +143,8 @@ bench/
 scripts/download_gaia.py   snapshot GAIA + GAIA-Verified from Hugging Face
 subsets/        committed task-id lists (gaia-smoke.txt, gaia-dev30.txt, ...)
 pricing/        dated USD/1M-token tables (not required for the ticket's acceptance criteria)
+comparisons/    4 standalone GAIA runners (see "Comparison harnesses" above),
+                each its own runner.py + whatever framework-specific files it needs
 tests/          unit tests, no network, no real GAIA content
 data/, runs/    git-ignored: downloaded dataset and run outputs
 ```

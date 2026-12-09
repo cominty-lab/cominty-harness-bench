@@ -10,3 +10,8 @@ cached = 0.0223
 input = 0.10
 output = 0.50
 cached = 0.0223
+
+["Claude Haiku 5.5 (High)"]
+input = 0.10
+output = 0.50
+cached = 0.0
